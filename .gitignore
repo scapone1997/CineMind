@@ -1,0 +1,32 @@
+# Ambiente virtuale
+.venv/
+
+# File temporanei Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# File di log
+*.log
+
+# File di sistema
+.DS_Store
+Thumbs.db
+
+# Cache di editor
+.vscode/
+.idea/
+
+# File generati
+*.zip
+*.tar.gz
+
+# Docker
+*.bak
+*.swp
+.env
+
+catboost_info
+Documentazione
+README.md

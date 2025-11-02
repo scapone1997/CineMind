@@ -1,0 +1,96 @@
+# ============================================================
+# DEFINIZIONI EQUIVALENT CLASS PER SOTTOCLASSI DI FILM
+# Formato: Manchester Syntax (compatibile con Protegé)
+# ============================================================
+
+# --- CLASSI BASE ---
+
+# Attore anche sceneggiatore
+AttoreAndAutore ≡
+Attore and Autore
+
+
+# Film con rating alto da pubblico e critici
+FilmConRatingAlto ≡
+Film and
+(haAudienceRating some xsd:integer[>= 85]) and
+(haAudienceCount some xsd:integer[>= 10000]) and
+(haTomatometerRating some xsd:integer[>= 75])
+
+# Film con bassa popolarità tra il pubblico
+FilmPocoPopolare ≡
+Film and
+(haAudienceCount some xsd:integer[<= 5000])
+
+# Film con altissima popolarità tra il pubblico
+FilmMoltoPopolare ≡
+Film and
+(haAudienceCount some xsd:integer[>= 50000])
+
+# Film di genere horror
+FilmHorror ≡
+Film and
+(haGenere value Horror)
+
+# Film di genere commedia
+FilmCommedia ≡
+Film and
+(haGenere value Comedy)
+
+# --- CLASSI PER DECENNIO ---
+
+# Film usciti negli anni '80
+FilmDegliAnni80 ≡
+Film and
+(haDataUscita some xsd:integer[>= 1980, <= 1989])
+
+# Film usciti negli anni '90
+FilmDegliAnni90 ≡
+Film and
+(haDataUscita some xsd:integer[>= 1990, <= 1999])
+
+# Film usciti negli anni 2000
+FilmDegliAnni00 ≡
+Film and
+(haDataUscita some xsd:integer[>= 2000, <= 2009])
+
+# Film usciti negli anni 2010
+FilmDegliAnni10 ≡
+Film and
+(haDataUscita some xsd:integer[>= 2010, <= 2019])
+
+# --- FILM CULT PER DECENNIO ---
+
+# Film cult degli anni '80
+FilmCultAnni80 ≡
+FilmConRatingAlto and
+FilmDegliAnni80
+
+# Film cult degli anni '90
+FilmCultAnni90 ≡
+FilmConRatingAlto and
+FilmDegliAnni90
+
+# Film cult degli anni 2000
+FilmCultAnni00 ≡
+FilmConRatingAlto and
+FilmDegliAnni00
+
+# Film cult degli anni 2010
+FilmCultAnni10 ≡
+FilmConRatingAlto and
+FilmDegliAnni10
+
+# --- CLASSI COMPOSTE SPECIALI ---
+
+# Film horror di nicchia, poco popolari e poco apprezzati
+HorrorDiNicchia ≡
+FilmHorror and
+FilmPocoPopolare and
+(haTomatometerRating some xsd:integer[>= 75])
+
+
+# Commedie romantiche cult
+CommedieRomanticheCult ≡
+FilmCommedia and
+FilmConRatingAlto

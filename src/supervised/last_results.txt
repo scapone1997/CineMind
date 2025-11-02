@@ -1,0 +1,110 @@
+Dataset: 17209 samples
+Class distribution: {0: 0.7999883781742112, 1: 0.20001162182578883}
+Baseline Log Loss: 0.5004
+
+============================================================
+=== DecisionTree ===
+============================================================
+  Fold  5/15 completato
+  Fold 10/15 completato
+  Fold 15/15 completato
+
+OUT-OF-SAMPLE:
+  Log Loss: 0.3922 ± 0.0116  ← METRICA PRINCIPALE
+  AUC-ROC:  0.8156 ± 0.0073
+  AUC-PR:   0.4741 ± 0.0139
+
+IN-SAMPLE:
+  Log Loss: 0.3735 ± 0.0012
+  AUC-ROC:  0.8258 ± 0.0030
+  AUC-PR:   0.4929 ± 0.0050
+
+OVERFITTING GAP:
+  Log Loss: -0.0186 OK
+  AUC-ROC:  +0.0102
+  AUC-PR:   +0.0188
+
+CONFRONTO CON BASELINE:
+  Baseline:      0.5004
+  DecisionTree  : 0.3922
+  Miglioramento: +21.6%
+
+
+============================================================
+=== LogisticRegression ===
+============================================================
+  Fold  5/15 completato
+  Fold 10/15 completato
+  Fold 15/15 completato
+
+OUT-OF-SAMPLE:
+  Log Loss: 0.3200 ± 0.0056  ← METRICA PRINCIPALE
+  AUC-ROC:  0.8886 ± 0.0046
+  AUC-PR:   0.6705 ± 0.0162
+
+IN-SAMPLE:
+  Log Loss: 0.2711 ± 0.0014
+  AUC-ROC:  0.9278 ± 0.0010
+  AUC-PR:   0.7821 ± 0.0031
+
+OVERFITTING GAP:
+  Log Loss: -0.0488 OK
+  AUC-ROC:  +0.0392
+  AUC-PR:   +0.1115
+
+CONFRONTO CON BASELINE:
+  Baseline:      0.5004
+  LogisticRegression: 0.3200
+  Miglioramento: +36.1%
+
+============================================================
+=== XGBoost ===
+============================================================
+  Fold  5/15 completato
+  Fold 10/15 completato
+  Fold 15/15 completato
+
+OUT-OF-SAMPLE:
+  Log Loss: 0.3364 ± 0.0052  ← METRICA PRINCIPALE
+  AUC-ROC:  0.8744 ± 0.0053
+  AUC-PR:   0.6368 ± 0.0162
+
+IN-SAMPLE:
+  Log Loss: 0.3037 ± 0.0015
+  AUC-ROC:  0.9026 ± 0.0014
+  AUC-PR:   0.7332 ± 0.0035
+
+OVERFITTING GAP:
+  Log Loss: -0.0327 OK
+  AUC-ROC:  +0.0283
+  AUC-PR:   +0.0964
+
+CONFRONTO CON BASELINE:
+  Baseline:      0.5004
+  XGBoost       : 0.3364
+  Miglioramento: +32.8%
+
+
+============================================================
+=== CatBoost ===
+============================================================
+
+OUT-OF-SAMPLE (metrica per selezione modello):
+  Log Loss: 0.3106 ± 0.0061  ← METRICA PRINCIPALE
+  AUC-ROC:  0.8954 ± 0.0046
+  AUC-PR:   0.6912 ± 0.0160
+
+IN-SAMPLE (check overfitting):
+  Log Loss: 0.2675 ± 0.0021
+  AUC-ROC:  0.9270 ± 0.0013
+  AUC-PR:   0.7804 ± 0.0044
+
+OVERFITTING GAP:
+  Log Loss: -0.0431 OK
+  AUC-ROC:  +0.0316
+  AUC-PR:   +0.0892
+
+CONFRONTO CON BASELINE:
+  Baseline:      0.5004
+  CatBoost:      0.3106
+  Miglioramento: +37.9%
