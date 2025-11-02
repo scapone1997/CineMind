@@ -17,8 +17,8 @@ L’obiettivo è fornire un sistema interattivo che permetta di:
 ---
 
 ## Eseguire CineMind con Docker
-Se non si vuole installare il progetto in locale con editor come PyCharm o VisualStudio  
-si può usare l'immagine docker  che ho pubblicato su dockerhub usando questo comando:
+Se non si vuole installare il progetto in locale usando editor come PyCharm o VisualStudioCode  
+si può usare l'immagine docker  che ho pubblicato su Dockerhub usando questo comando:
 ```powershell
 docker run -it --rm --name cinemind-app scapone7/cinemind
 ```  

@@ -1,4 +1,5 @@
 import os
+import random as rnd
 from pyswip import Prolog
 from src.knowledge_base.console_interattiva import prolog_console
 
@@ -84,7 +85,7 @@ def suggest_movie(prolog):
         print("Durata non valida. Inserire un numero intero.")
         return
 
-    print("\nRicerca film mediante predicato logico recommended_movie/4...")
+    print("\nRicerca film mediante predicato logico recommended_movie...")
     query = f"recommended_movie({mood}, {quality}, {runtime}, Title)"
     results = list(prolog.query(query))
 
@@ -108,19 +109,23 @@ def find_similar(prolog):
     title = input("\nInserisci titolo film (formato Prolog): ").strip().lower()
     if not title:
         return
+
     query = f"similar_movie({title}, X)"
     results = list(prolog.query(query))
+
     if not results:
         print("Nessun film simile trovato.")
         return
 
-    print(f"\nFilm simili a {title}:\n")
-    shown = set()
-    for r in results:
-        t = r['X']
-        if t not in shown:
-            shown.add(t)
-            display_movie(prolog, t)
+    print(f"\nFilm simili a {title} trovati: {len(results)}\n")
+
+    # Rimuove duplicati e ne seleziona fino a 10 a caso
+    titles = list({r['X'] for r in results})
+    sample_size = min(10, len(titles))
+    random_titles = rnd.sample(titles, sample_size)
+
+    for t in random_titles:
+        display_movie(prolog, t)
 
 
 def movie_reccomander():
@@ -130,7 +135,7 @@ def movie_reccomander():
             print("\n============================================================")
             print("MENU PRINCIPALE")
             print("============================================================")
-            print("1) Raccomandazione logica (inferenza)")
+            print("1) Raccomandazione logica")
             print("2) Cerca film simili")
             print("3) Console interattiva Prolog")
             print("0) Esci")

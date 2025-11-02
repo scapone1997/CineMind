@@ -349528,7 +349528,7 @@ same_decade(T1,T2) :- decade(T1,D), decade(T2,D), T1 \= T2.
 similar_audience_rating(T1,T2) :- audience_category(T1,C), audience_category(T2,C), T1 \= T2.
 actor_worked_with_director(A,D,F) :- has_actor(F,A), directed_by(F,D).
 actor_worked_with_actor(A1,A2,F) :- has_actor(F,A1), has_actor(F,A2), A1 \= A2.
-similar_movie(T1,T2) :- same_director(T1,T2) ; (has_genre(T1,G), has_genre(T2,G), T1 \= T2).
+similar_movie(T1,T2) :- same_decade(T1,T2), similar_audience_rating(T1,T2), (same_director(T1,T2) ; same_genre(T1,T2,_)), T1 \= T2.
 mood_genres(happy,[action,adventure,comedy,animation,fantasy,musical,romance]).
 mood_genres(sad,[comedy,family,animation,musical,romance,fantasy]).
 mood_genres(excited,[action,thriller,horror,sci_fi,adventure,mystery,crime]).
