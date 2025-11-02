@@ -85,7 +85,7 @@ def suggest_movie(prolog):
         print("Durata non valida. Inserire un numero intero.")
         return
 
-    print("\nRicerca film mediante predicato logico recommended_movie/4...")
+    print("\nRicerca film mediante predicato logico recommended_movie...")
     query = f"recommended_movie({mood}, {quality}, {runtime}, Title)"
     results = list(prolog.query(query))
 
