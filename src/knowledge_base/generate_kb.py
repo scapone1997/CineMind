@@ -131,7 +131,7 @@ def write_kb(movies, f):
     f.write("similar_audience_rating(T1,T2) :- audience_category(T1,C), audience_category(T2,C), T1 \\= T2.\n")
     f.write("actor_worked_with_director(A,D,F) :- has_actor(F,A), directed_by(F,D).\n")
     f.write("actor_worked_with_actor(A1,A2,F) :- has_actor(F,A1), has_actor(F,A2), A1 \\= A2.\n")
-    f.write("similar_movie(T1,T2) :- same_director(T1,T2) ; (has_genre(T1,G), has_genre(T2,G), T1 \\= T2).\n")
+    f.write("similar_movie(T1,T2) :- same_decade(T1,T2), similar_audience_rating(T1,T2), (same_director(T1,T2) ; same_genre(T1,T2,_)), T1 \\= T2.\n")
 
     f.write("mood_genres(happy,[action,adventure,comedy,animation,fantasy,musical,romance]).\n")
     f.write("mood_genres(sad,[comedy,family,animation,musical,romance,fantasy]).\n")
